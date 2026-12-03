@@ -8,7 +8,7 @@ Assume you want to share your image with others and make it publicly available o
 
 **Your answer:** Give two reasons why this is a bad idea. Think of who could then read your credentials, and of what happens when your Learner Lab session ends.
 
-...
+Anyone who downloads the Docker image could access the AWS credentials and use them without permission. Additionally, the Learner Lab credentials expire when the session ends, so the credentials stored in the image would become invalid.
 
 ## 2. Where did the Atlas password come from?
 
@@ -18,7 +18,7 @@ In Step 4, you ran the analysis once with `-v ~/.aws:/home/app/.aws:ro` only, wi
 
 **Your answer:** Explain, step by step, where the container found the Atlas settings in that run.
 
-...
+The container first checked for the MongoDB environment variables, but they were not provided. It then used the mounted AWS credentials to retrieve and decrypt the mongodb_credentials parameter from AWS Systems Manager Parameter Store. This provided the Atlas URL, username, and password needed to connect to MongoDB.
 
 ## 3. Same tag, different image
 
@@ -26,4 +26,4 @@ Run `docker images book-analysis`, and note the image ID of `book-analysis:0.1.0
 
 **Your answer:** Paste the image ID from before and after the rebuild. Why is it a problem for someone who uses your image that `0.1.0` now names a different image, and what should you have done instead?
 
-...
+Before the rebuild, the image ID was 99bd1d7e274f, and after the rebuild, it was 2c5a37b49f57. Reusing the same tag is a problem because users could download a different image while expecting the original version, making results less reproducible. Instead, I should have used a new version tag, such as 0.1.1, to distinguish the updated image.
